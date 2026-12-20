@@ -1,0 +1,252 @@
+{
+ "national": {
+  "2018/19": {
+   "version": "Final",
+   "a8_dis": 36.7,
+   "a8_non": 50.3,
+   "gap_a8": 13.6,
+   "em5_dis": 24.7,
+   "em5_non": 49.9,
+   "gap_em5": 25.2,
+   "pct_dis": 26.5
+  },
+  "2019/20": {
+   "version": "Revised",
+   "a8_dis": 40.2,
+   "a8_non": 53.7,
+   "gap_a8": 13.5,
+   "em5_dis": 30.4,
+   "em5_non": 56.8,
+   "gap_em5": 26.4,
+   "pct_dis": 26.0
+  },
+  "2020/21": {
+   "version": "Revised",
+   "a8_dis": 40.3,
+   "a8_non": 54.7,
+   "gap_a8": 14.4,
+   "em5_dis": 31.7,
+   "em5_non": 59.2,
+   "gap_em5": 27.5,
+   "pct_dis": 26.4
+  },
+  "2021/22": {
+   "version": "Final",
+   "a8_dis": 37.6,
+   "a8_non": 52.8,
+   "gap_a8": 15.2,
+   "em5_dis": 29.6,
+   "em5_non": 57.0,
+   "gap_em5": 27.4,
+   "pct_dis": 26.4
+  },
+  "2022/23": {
+   "version": "Final",
+   "a8_dis": 35.0,
+   "a8_non": 50.3,
+   "gap_a8": 15.3,
+   "em5_dis": 25.2,
+   "em5_non": 52.4,
+   "gap_em5": 27.2,
+   "pct_dis": 26.3
+  },
+  "2023/24": {
+   "version": "Final",
+   "a8_dis": 34.6,
+   "a8_non": 50.0,
+   "gap_a8": 15.4,
+   "em5_dis": 25.8,
+   "em5_non": 53.1,
+   "gap_em5": 27.3,
+   "pct_dis": 26.5
+  },
+  "2024/25": {
+   "version": "Final",
+   "a8_dis": 34.9,
+   "a8_non": 50.4,
+   "gap_a8": 15.5,
+   "em5_dis": 25.8,
+   "em5_non": 53.1,
+   "gap_em5": 27.3,
+   "pct_dis": 28.2
+  },
+  "2025/26": {
+   "version": "Provisional",
+   "a8_dis": 35.6,
+   "a8_non": 50.7,
+   "gap_a8": 15.1,
+   "em5_dis": 27.5,
+   "em5_non": 54.3,
+   "gap_em5": 26.8,
+   "pct_dis": 29.8
+  }
+ },
+ "gap_index": {
+  "2010/11": 4.07,
+  "2011/12": 3.89,
+  "2012/13": 3.8,
+  "2013/14": 3.74,
+  "2014/15": 3.79,
+  "2015/16": 3.78,
+  "2016/17": 3.66,
+  "2017/18": 3.68,
+  "2018/19": 3.7,
+  "2019/20": 3.66,
+  "2020/21": 3.79,
+  "2021/22": 3.84,
+  "2022/23": 3.94,
+  "2023/24": 3.93,
+  "2024/25": 3.92,
+  "2025/26": 3.82
+ },
+ "regions": {
+  "North East": {
+   "a8_dis": 33.7,
+   "a8_non": 49.6,
+   "gap_a8": 15.9,
+   "em5_dis": 24.6,
+   "em5_non": 53.0,
+   "pct_dis": 34.3
+  },
+  "North West": {
+   "a8_dis": 34.1,
+   "a8_non": 49.5,
+   "gap_a8": 15.4,
+   "em5_dis": 23.6,
+   "em5_non": 50.5,
+   "pct_dis": 31.5
+  },
+  "Yorkshire and The Humber": {
+   "a8_dis": 33.2,
+   "a8_non": 49.2,
+   "gap_a8": 16.0,
+   "em5_dis": 24.0,
+   "em5_non": 52.2,
+   "pct_dis": 30.1
+  },
+  "East Midlands": {
+   "a8_dis": 33.7,
+   "a8_non": 49.2,
+   "gap_a8": 15.5,
+   "em5_dis": 22.7,
+   "em5_non": 50.5,
+   "pct_dis": 26.3
+  },
+  "West Midlands": {
+   "a8_dis": 35.6,
+   "a8_non": 49.1,
+   "gap_a8": 13.5,
+   "em5_dis": 25.6,
+   "em5_non": 49.7,
+   "pct_dis": 33.3
+  },
+  "East of England": {
+   "a8_dis": 33.1,
+   "a8_non": 50.2,
+   "gap_a8": 17.1,
+   "em5_dis": 23.2,
+   "em5_non": 52.7,
+   "pct_dis": 22.5
+  },
+  "London": {
+   "a8_dis": 41.9,
+   "a8_non": 55.0,
+   "gap_a8": 13.1,
+   "em5_dis": 37.0,
+   "em5_non": 61.1,
+   "pct_dis": 33.9
+  },
+  "South East": {
+   "a8_dis": 32.0,
+   "a8_non": 51.3,
+   "gap_a8": 19.3,
+   "em5_dis": 22.2,
+   "em5_non": 55.2,
+   "pct_dis": 21.6
+  },
+  "South West": {
+   "a8_dis": 32.8,
+   "a8_non": 50.0,
+   "gap_a8": 17.2,
+   "em5_dis": 22.9,
+   "em5_non": 52.9,
+   "pct_dis": 22.2
+  }
+ },
+ "schools": {
+  "comparable_schools": 2890,
+  "min_pupils_each_group": 20,
+  "dis_vs_other_correlation": 0.78,
+  "closers_bar_a8": 50.4,
+  "closers": 133,
+  "closers_share": 0.046,
+  "closers_by_region": {
+   "London": 70,
+   "South East": 22,
+   "West Midlands": 18,
+   "North West": 10,
+   "East Midlands": 5,
+   "Yorkshire and The Humber": 3,
+   "East of England": 3,
+   "North East": 1,
+   "South West": 1
+  },
+  "schools_by_region": {
+   "London": 457,
+   "South East": 409,
+   "North West": 405,
+   "West Midlands": 346,
+   "East of England": 322,
+   "Yorkshire and The Humber": 286,
+   "South West": 261,
+   "East Midlands": 261,
+   "North East": 143
+  }
+ },
+ "by_share_disadvantaged": {
+  "Under 15%": {
+   "schools": 334,
+   "a8_dis": 39.8,
+   "a8_non": 55.1,
+   "gap_a8": 15.3
+  },
+  "15\u201325%": {
+   "schools": 904,
+   "a8_dis": 37.0,
+   "a8_non": 51.0,
+   "gap_a8": 13.9
+  },
+  "25\u201335%": {
+   "schools": 725,
+   "a8_dis": 35.7,
+   "a8_non": 48.0,
+   "gap_a8": 12.3
+  },
+  "35\u201350%": {
+   "schools": 629,
+   "a8_dis": 35.9,
+   "a8_non": 46.4,
+   "gap_a8": 10.5
+  },
+  "Over 50%": {
+   "schools": 298,
+   "a8_dis": 37.0,
+   "a8_non": 46.2,
+   "gap_a8": 9.2
+  }
+ },
+ "consistency": {
+  "a8_dis": {
+   "schools": 2621,
+   "rank_corr_next_year": 0.78,
+   "best_fifth_still_best_next_year": 0.71,
+   "best_fifth_all_three_years": 0.6
+  },
+  "gap_a8": {
+   "schools": 2621,
+   "rank_corr_next_year": 0.51,
+   "best_fifth_still_best_next_year": 0.48,
+   "best_fifth_all_three_years": 0.32
+  }
+ }
+}

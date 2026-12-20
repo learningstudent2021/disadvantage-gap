@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disadvantage Gap Explorer | Mohamed Zishan Rasheed</title>
+  <meta name="description" content="Explore how disadvantaged pupils do at GCSE in every state secondary school and local authority in England, compared with other pupils, using official DfE data.">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    main.app { max-width: 1120px; }
+    .controls { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 12px; align-items: end; margin: 18px 0 6px; }
+    .controls label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+    .controls input, .controls select { width: 100%; font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+    .search { position: relative; }
+    .results { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin-top: 4px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; max-height: 300px; overflow-y: auto; display: none; }
+    .results button { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.88rem; padding: 8px 12px; border: 0; background: none; color: var(--text); cursor: pointer; }
+    .results button:hover, .results button:focus { background: var(--border); }
+    .results small { color: var(--muted); }
+    .seg { display: grid; grid-auto-flow: column; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .seg button { font: inherit; font-size: 0.85rem; padding: 8px 12px; border: 0; background: var(--bg); color: var(--muted); cursor: pointer; }
+    .seg button + button { border-left: 1px solid var(--border); }
+    .seg button[aria-pressed=true] { background: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start; margin-top: 14px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .panel h2 { margin-top: 0; font-size: 1.05rem; }
+    .crumb { font-size: 0.85rem; color: var(--muted); margin: -6px 0 10px; }
+    .crumb button { font: inherit; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; }
+    .tablewrap { max-height: 560px; overflow-y: auto; }
+    table.rank { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    table.rank th { position: sticky; top: 0; background: var(--card); text-align: right; font-weight: 600; color: var(--muted); padding: 6px; cursor: pointer; white-space: nowrap; }
+    table.rank th:first-child, table.rank td:first-child { text-align: left; }
+    table.rank td { padding: 6px; border-top: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; }
+    table.rank tr.row { cursor: pointer; }
+    table.rank tr.row:hover td { background: rgba(157, 107, 255, 0.08); }
+    table.rank tr.sel td { background: rgba(157, 107, 255, 0.16); }
+    .dim { color: var(--muted); }
+    .title { font-size: 1.15rem; font-weight: 700; margin: 0; }
+    .sub { color: var(--muted); font-size: 0.85rem; margin: 2px 0 14px; }
+    .cmp h3 { font-size: 0.9rem; margin: 16px 0 6px; }
+    .bar { display: grid; grid-template-columns: 110px 1fr 44px; gap: 8px; align-items: center; font-size: 0.85rem; margin-bottom: 6px; }
+    .track { height: 12px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: 999px; transition: width .4s ease; }
+    .f-dis { background: #9d6bff; } .f-non { background: #16a8c2; }
+    .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .tile { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    .tile .k { font-size: 0.75rem; color: var(--muted); }
+    .tile .v { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .badge { display: inline-block; margin-top: 12px; padding: 6px 12px; border-radius: 8px; font-size: 0.85rem; border: 1px solid var(--accent); color: var(--text); }
+    .warn { border-color: #b57a04; }
+    table.trend { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    table.trend th, table.trend td { padding: 5px 6px; text-align: right; border-top: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    table.trend th:first-child, table.trend td:first-child { text-align: left; }
+    .note { font-size: 0.85rem; color: var(--muted); margin-top: 20px; }
+    .linkrow a { margin-right: 14px; color: var(--accent); }
+    @media (max-width: 860px) { .controls, .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <canvas class="fx-sides" data-fx="sides" data-variant="charts" aria-hidden="true"></canvas>
+  <header>
+    <a class="brand" href="index.html">Zishan Rasheed</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="app">
+    <h1>Disadvantage Gap Explorer</h1>
+    <p class="lead">How do disadvantaged pupils do at GCSE in your area or school, compared with other pupils there and across England? Covers every state secondary school and local authority in England, using official Department for Education data.</p>
+    <p class="linkrow"><a href="disadvantage-gap.html">Read the case study &rarr;</a><a href="https://github.com/learningstudent2021/disadvantage-gap" target="_blank" rel="noopener noreferrer">Code on GitHub &rarr;</a></p>
+
+    <div class="controls">
+      <div class="search">
+        <label for="q">Find a school</label>
+        <input id="q" type="search" placeholder="Type a school name, e.g. Mossbourne" autocomplete="off" aria-controls="results">
+        <div class="results" id="results" role="listbox" aria-label="Matching schools"></div>
+      </div>
+      <div>
+        <label for="la">Or pick a local authority</label>
+        <select id="la"><option value="">All of England</option></select>
+      </div>
+      <div>
+        <span class="controls-label" style="display:block;font-size:.85rem;font-weight:600;margin-bottom:4px" id="yl">School year</span>
+        <div class="seg" id="year" role="group" aria-labelledby="yl"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel" aria-label="Ranking">
+        <h2 id="listTitle"></h2>
+        <div class="crumb" id="crumb"></div>
+        <div class="tablewrap"><table class="rank" id="list"></table></div>
+      </section>
+      <section class="panel" aria-live="polite" aria-label="Details" id="detail"></section>
+    </div>
+
+    <p class="note">Attainment 8 is a pupil's average grade across eight GCSE-level subjects, multiplied by 10. A gap of 10 points is about one grade per subject. Disadvantaged pupils are those eligible for free school meals in the last six years, or looked after by a local authority. Figures for groups of fewer than 20 pupils are shown but flagged, because one or two pupils can swing them. 2025/26 figures are provisional. Source: DfE, Key stage 4 performance (explore-education-statistics.service.gov.uk).</p>
+  </main>
+
+  <footer>
+    <p>&copy; Mohamed Zishan Rasheed</p>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+    var $ = function (id) { return document.getElementById(id); };
+    var D, F = {}, state = { year: "2024/25", la: "", school: null, sort: { key: "dis", dir: -1 } };
+    var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+    var fmt = function (v, d) { return v == null ? "–" : v.toFixed(d == null ? 1 : d); };
+
+    function get(rec, y) {
+      var r = rec && rec[y]; if (!r) return null;
+      var o = {}; D.fields.forEach(function (f, i) { o[f] = r[i]; });
+      o.gap = (o.a8_non != null && o.a8_dis != null) ? o.a8_non - o.a8_dis : null;
+      o.pct = (o.pupils_dis != null && o.pupils_non != null && o.pupils_dis + o.pupils_non > 0) ? 100 * o.pupils_dis / (o.pupils_dis + o.pupils_non) : null;
+      return o;
+    }
+
+    function bar(label, v, cls) {
+      var w = v == null ? 0 : Math.max(0, Math.min(100, v / 80 * 100));
+      return "<div class='bar'><span>" + label + "</span><div class='track'><div class='fill " + cls + "' style='width:" + w + "%'></div></div><span class='val'>" + fmt(v) + "</span></div>";
+    }
+
+    function detail() {
+      var y = state.year, nat = get(D.national, y), html = "", rec, me, la = state.la ? D.las[state.la] : null;
+      var laRow = la ? get(la.y, y) : null, reg = la ? get(D.regions[la.r], y) : null;
+      if (state.school) {
+        var s = state.school; rec = s.y; me = get(rec, y);
+        var sla = D.las[s.la], slaRow = get(sla.y, y);
+        html += "<p class='title'>" + esc(s.n) + "</p><p class='sub'>" + esc(s.t) + " · " + esc(sla.n) + " · " + esc(sla.r) + "</p>";
+        if (!me || me.a8_dis == null) { $("detail").innerHTML = html + "<p class='dim'>No published figures for " + y + ". Small groups are suppressed by the DfE to protect pupils' privacy.</p>" + trend(rec); return; }
+        html += tiles(me);
+        html += "<div class='cmp'><h3>Disadvantaged pupils</h3>" + bar("This school", me.a8_dis, "f-dis") + bar(esc(sla.n), slaRow && slaRow.a8_dis, "f-dis") + bar("England", nat.a8_dis, "f-dis");
+        html += "<h3>All other pupils</h3>" + bar("This school", me.a8_non, "f-non") + bar(esc(sla.n), slaRow && slaRow.a8_non, "f-non") + bar("England", nat.a8_non, "f-non") + "</div>";
+        if (me.pupils_dis < 20) html += "<div class='badge warn'>Only " + me.pupils_dis + " disadvantaged pupils this year, so treat these figures with caution.</div>";
+        else if (me.a8_dis >= nat.a8_non) html += "<div class='badge'>Disadvantaged pupils here matched or beat the England average for all other pupils (" + fmt(nat.a8_non) + ").</div>";
+        html += trend(rec);
+      } else if (la) {
+        html += "<p class='title'>" + esc(la.n) + "</p><p class='sub'>Local authority · " + esc(la.r) + "</p>" + tiles(laRow);
+        html += "<div class='cmp'><h3>Disadvantaged pupils</h3>" + bar(esc(la.n), laRow.a8_dis, "f-dis") + bar(esc(la.r), reg && reg.a8_dis, "f-dis") + bar("England", nat.a8_dis, "f-dis");
+        html += "<h3>All other pupils</h3>" + bar(esc(la.n), laRow.a8_non, "f-non") + bar(esc(la.r), reg && reg.a8_non, "f-non") + bar("England", nat.a8_non, "f-non") + "</div>" + trend(la.y);
+      } else {
+        html += "<p class='title'>England</p><p class='sub'>All state-funded schools · " + y + (D.versions[y] === "Provisional" ? " (provisional)" : "") + "</p>" + tiles(nat);
+        html += "<div class='cmp'><h3>Disadvantaged pupils by region</h3>" + Object.keys(D.regions).sort(function (a, b) { return get(D.regions[b], y).a8_dis - get(D.regions[a], y).a8_dis; })
+          .map(function (r) { return bar(r.replace("Yorkshire and The Humber", "Yorkshire & Humber").replace("East of England", "East of Eng."), get(D.regions[r], y).a8_dis, "f-dis"); }).join("") + "</div>" + trend(D.national);
+      }
+      $("detail").innerHTML = html;
+    }
+
+    function tiles(o) {
+      return "<div class='tiles'><div class='tile'><div class='k'>Disadvantaged pupils' Attainment 8</div><div class='v'>" + fmt(o.a8_dis) + "</div></div>" +
+        "<div class='tile'><div class='k'>Gap to other pupils</div><div class='v'>" + fmt(o.gap) + "</div></div>" +
+        "<div class='tile'><div class='k'>Share of year 11 disadvantaged</div><div class='v'>" + fmt(o.pct, 0) + "%</div></div></div>";
+    }
+
+    function trend(rec) {
+      return "<h3 style='font-size:.9rem;margin:18px 0 0'>Over three years</h3><table class='trend'><thead><tr><th>Year</th><th>Disadv. A8</th><th>Other A8</th><th>Gap</th><th>Disadv. grade 5+ Eng &amp; maths</th></tr></thead><tbody>" +
+        D.years.map(function (y) { var o = get(rec, y); return "<tr><td>" + y + (D.versions[y] === "Provisional" ? "*" : "") + "</td><td>" + fmt(o && o.a8_dis) + "</td><td>" + fmt(o && o.a8_non) + "</td><td>" + fmt(o && o.gap) + "</td><td>" + (o && o.em5_dis != null ? fmt(o.em5_dis, 0) + "%" : "–") + "</td></tr>"; }).join("") +
+        "</tbody></table><div class='dim' style='font-size:.75rem;margin-top:4px'>* provisional</div>";
+    }
+
+    function list() {
+      var y = state.year, rows, head;
+      if (state.la) {
+        var la = D.las[state.la];
+        $("listTitle").textContent = "Schools in " + la.n;
+        $("crumb").innerHTML = "<button type='button' id='back'>&larr; All local authorities</button>";
+        $("back").onclick = function () { state.la = ""; state.school = null; $("la").value = ""; render(); };
+        rows = D.schools.filter(function (s) { return s.la === state.la; }).map(function (s) { var o = get(s.y, y) || {}; return { id: s.u, name: s.n, dis: o.a8_dis, gap: o.gap, pct: o.pct, small: o.pupils_dis != null && o.pupils_dis < 20 }; });
+      } else {
+        $("listTitle").textContent = "Local authorities, " + y;
+        $("crumb").textContent = "Select one to see its schools.";
+        rows = Object.keys(D.las).map(function (k) { var o = get(D.las[k].y, y) || {}; return { id: k, name: D.las[k].n, dis: o.a8_dis, gap: o.gap, pct: o.pct }; });
+      }
+      var k = state.sort.key, dir = state.sort.dir;
+      rows.sort(function (a, b) { var x = a[k], z = b[k]; if (k === "name") return dir * String(x).localeCompare(String(z)); if (x == null) return 1; if (z == null) return -1; return dir * (x - z); });
+      head = [["name", state.la ? "School" : "Local authority"], ["pct", "% disadv."], ["dis", "Disadv. A8"], ["gap", "Gap"]];
+      $("list").innerHTML = "<thead><tr>" + head.map(function (h) { return "<th data-k='" + h[0] + "' scope='col'>" + h[1] + (k === h[0] ? (dir > 0 ? " ▲" : " ▼") : "") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        rows.map(function (r) {
+          var sel = state.school ? state.school.u === r.id : (!state.la && state.la === r.id);
+          return "<tr class='row" + (sel ? " sel" : "") + "' data-id='" + r.id + "' tabindex='0'><td>" + esc(r.name) + (r.small ? " <span class='dim'>(small group)</span>" : "") + "</td><td>" + fmt(r.pct, 0) + "</td><td>" + fmt(r.dis) + "</td><td>" + fmt(r.gap) + "</td></tr>";
+        }).join("") + "</tbody>";
+    }
+
+    function render() { list(); detail(); }
+
+    function pickSchool(u) {
+      var s = D.schools.find(function (x) { return x.u === +u; }); if (!s) return;
+      state.school = s; state.la = s.la; $("la").value = s.la; render();
+    }
+
+    function init(data) {
+      D = data;
+      var byReg = {};
+      Object.keys(D.las).forEach(function (k) { (byReg[D.las[k].r] = byReg[D.las[k].r] || []).push(k); });
+      $("la").innerHTML += Object.keys(byReg).sort().map(function (r) {
+        return "<optgroup label='" + esc(r) + "'>" + byReg[r].sort(function (a, b) { return D.las[a].n.localeCompare(D.las[b].n); }).map(function (k) { return "<option value='" + k + "'>" + esc(D.las[k].n) + "</option>"; }).join("") + "</optgroup>";
+      }).join("");
+      $("year").innerHTML = D.years.map(function (y) { return "<button type='button' data-y='" + y + "' aria-pressed='" + (y === state.year) + "'>" + y + (D.versions[y] === "Provisional" ? "*" : "") + "</button>"; }).join("");
+      $("year").onclick = function (e) { var y = e.target.dataset.y; if (!y) return; state.year = y; [].forEach.call($("year").children, function (b) { b.setAttribute("aria-pressed", b.dataset.y === y); }); render(); };
+      $("la").onchange = function () { state.la = this.value; state.school = null; render(); };
+      $("list").onclick = function (e) {
+        var th = e.target.closest("th"); if (th) { var key = th.dataset.k; state.sort = { key: key, dir: state.sort.key === key ? -state.sort.dir : (key === "name" ? 1 : -1) }; list(); return; }
+        var tr = e.target.closest("tr.row"); if (!tr) return;
+        if (state.la) pickSchool(tr.dataset.id); else { state.la = tr.dataset.id; state.school = null; $("la").value = state.la; render(); }
+      };
+      $("list").onkeydown = function (e) { if (e.key === "Enter" && e.target.matches("tr.row")) e.target.click(); };
+      var q = $("q"), res = $("results");
+      q.oninput = function () {
+        var t = q.value.trim().toLowerCase();
+        if (t.length < 2) { res.style.display = "none"; return; }
+        var hits = D.schools.filter(function (s) { return s.n.toLowerCase().indexOf(t) >= 0; }).slice(0, 25);
+        res.innerHTML = hits.length ? hits.map(function (s) { return "<button type='button' role='option' data-u='" + s.u + "'>" + esc(s.n) + " <small>" + esc(D.las[s.la].n) + "</small></button>"; }).join("") : "<button type='button' disabled>No school found</button>";
+        res.style.display = "block";
+      };
+      res.onclick = function (e) { var b = e.target.closest("button[data-u]"); if (!b) return; res.style.display = "none"; q.value = ""; pickSchool(b.dataset.u); };
+      document.addEventListener("click", function (e) { if (!e.target.closest(".search")) res.style.display = "none"; });
+      render();
+    }
+
+    fetch("gap-explorer-data.json").then(function (r) { return r.json(); }).then(init)
+      .catch(function () { $("detail").textContent = "The data could not be loaded. Please refresh the page."; });
+  })();
+  </script>
+  <script src="motion.js" defer></script>
+</body>
+</html>
