@@ -7,7 +7,7 @@ Built on official Department for Education (DfE) key stage 4 data:
 - national, regional and local authority results by disadvantage (2018/19 onwards);
 - the national disadvantage gap index.
 
-**Live explorer:** [disadvantage-gap-explorer.html](https://learningstudent2021.github.io/MY-PORTFOLIO-26/disadvantage-gap-explorer.html) · **Case study:** [disadvantage-gap.html](https://learningstudent2021.github.io/MY-PORTFOLIO-26/disadvantage-gap.html)
+**Live explorer:** [disadvantage-gap-explorer.html](https://learningstudent2021.github.io/disadvantage-gap-explorer.html) · **Case study:** [disadvantage-gap.html](https://learningstudent2021.github.io/cv/disadvantage-gap.html)
 
 ![Gap explorer](p4_app_screenshot.png)
 
